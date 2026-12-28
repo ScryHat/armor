@@ -26,11 +26,11 @@ wait_for() {
 		summon minecraft:cow 4 300 0 {NoAI:1b,Tags:["new","tough"],attributes:[{id:"minecraft:armor_toughness",base:20}]}
 		summon minecraft:cow 8 300 0 {NoAI:1b,Tags:["new","light"]}
 	COMMANDS
-	# Commands can't find the cows until their chunk has loaded, and armor counts a tick later.
+	# Commands can't find the cows until their chunk has loaded.
 	wait_for '\] cows loaded' 'execute if entity @e[tag=iron] if entity @e[tag=tough] if entity @e[tag=light] run say cows loaded'
-	sleep 1
+	# Armor only counts once the cow has ticked, which can take a while on a server that is still catching up.
+	wait_for 'Armor for entity Cow is 15.0' 'attribute @e[tag=iron,limit=1] minecraft:armor get'
 	sed 's/^\t*//' <<-'COMMANDS'
-		attribute @e[tag=iron,limit=1] minecraft:armor get
 		armor mode diminishing_share
 		attribute @e[tag=iron,limit=1] minecraft:armor get
 		damage @e[tag=iron,limit=1] 9 minecraft:cactus
@@ -56,7 +56,8 @@ wait_for() {
 } | ./gradlew --no-daemon --max-workers=2 "$@" :neoforge:runServer 2>&1 | tee "$log"
 rm -f neoforge/run/config/scryhatarmor/presets/neoforge_test.json
 
-armor=$(grep -oE 'value of attribute Armor for entity Cow is [0-9.]+' "$log" | grep -oE '[0-9.]+$' | paste -sd ' ')
+# Without the repeats from waiting.
+armor=$(grep -oE 'value of attribute Armor for entity Cow is [0-9.]+' "$log" | grep -oE '[0-9.]+$' | grep -vx '0.0' | uniq | paste -sd ' ')
 if [[ $armor != '15.0 16.0 15.0 16.0' ]]; then
 	echo "Expected 15.0 16.0 15.0 16.0 armor (vanilla, another mode, vanilla again, saved preset), got: $armor"
 	exit 1
