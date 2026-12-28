@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "scryhatarmor_tests",
+	"version": "1.0.0",
+	"name": "Armor game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.scryhat.armor.ArmorGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.scryhat.armor.ArmorClientTest"
+		]
+	},
+	"depends": {
+		"scryhatarmor": "*",
+		"fabric-api": "*"
+	}
+}
