@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+issueTrackerURL = "https://github.com/ScryHat/armor/issues"
+
+[[mods]]
+modId = "scryhatarmor"
+version = "${version}"
+displayName = "Armor"
+authors = "ScryHat"
+displayURL = "https://github.com/ScryHat/armor"
+description = '''
+Choose how armor works: the formula, what toughness does, and what each armor resists. Works like the base game until you change it.
+'''
+
+[[mixins]]
+config = "scryhatarmor.mixins.json"
+
+[[dependencies.scryhatarmor]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.scryhatarmor]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},${next_minecraft_version})"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.scryhatarmor]]
+modId = "damagetypes"
+type = "required"
+versionRange = "[${damagetypes_version},)"
+ordering = "AFTER"
+side = "BOTH"

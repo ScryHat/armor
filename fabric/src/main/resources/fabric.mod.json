@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "scryhatarmor",
+	"version": "${version}",
+	"name": "Armor",
+	"description": "Choose how armor works: the formula, what toughness does, and what each armor resists. Works like the base game until you change it.",
+	"authors": [
+		"ScryHat"
+	],
+	"contact": {
+		"homepage": "https://github.com/ScryHat/armor",
+		"sources": "https://github.com/ScryHat/armor"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.scryhat.armor.fabric.ArmorFabric"
+		],
+		"client": [
+			"com.scryhat.armor.fabric.ArmorFabricClient"
+		]
+	},
+	"mixins": [
+		"scryhatarmor.mixins.json",
+		"scryhatarmor-fabric.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": ">=${fabric_api_version}",
+		"damagetypes": ">=${damagetypes_version}"
+	}
+}
