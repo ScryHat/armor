@@ -140,12 +140,15 @@ Add `-Pnewest_patch` to any run command to use the newest patch instead; CI test
 update `minecraft_patches` and the `newest_*` versions in the file. Only if a patch breaks the mod does it need jars of its own.
 
 To support another major version, add a file to `versions/`, and the version to the test matrix in
-`.github/workflows/armor.yml`. Damage Types has to be released for it first.
+`.github/workflows/release.yml`. Damage Types has to be released for it first.
 
 ## Releasing
-CI (`.github/workflows/armor.yml`) builds and checks the jars for every Minecraft version on every pull request
-and push to `main` that touches the mod. To release, bump `mod_version` in `gradle.properties`, add a `## <version>` section to
-`CHANGELOG.md`, and push to `main`: CI publishes the jars to
-[scryhat-mc-mods](https://github.com/ScryHat/scryhat-mc-mods) and updates its READMEs and `mod.json` there
-(`.github/catalog.py`), creating the mod's page on the first release. Pushes that don't bump the version publish
-nothing. Publishing needs the `SCRYHAT_MODS_TOKEN` secret, a token with Contents write on scryhat-mc-mods only.
+Only a new or updated root `release.json` on `main` requests a release. A version bump alone does not publish anything.
+For a new Armor release, set `version` to match `mod_version` in `gradle.properties`, set `channel` to
+`stable` (Armor's only approved channel), and put the release notes in `changelog`. Keep the matching
+`## <version>` entry in `CHANGELOG.md` for the local catalog tests.
+
+On pushes to `main`, CI builds both jars for every Minecraft line, checks their metadata (including Damage Types),
+and runs Fabric game tests and NeoForge server checks on the first and newest patches. Only after all checks
+pass does CI call the shared [ScryHat publisher](https://github.com/ScryHat/scryhat-mc-mods).
+Pull requests, tags and manual runs are checks only.
